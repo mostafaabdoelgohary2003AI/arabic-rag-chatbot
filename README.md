@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="128" alt="arabic-rag-chatbot logo"></p>
+
 # arabic-rag-chatbot
 
 Arabic retrieval-augmented chatbot: multilingual-e5-small embeddings + FAISS over real
