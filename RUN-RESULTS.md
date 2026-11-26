@@ -17,9 +17,9 @@ End-to-end (retrieve top-3, then read), SQuAD-style Arabic normalization
 Reader on gold context (decomposes retrieval vs reader errors):
 - exact match: 41.7%, token-F1: 61.7%
 
-Honest context: XQuAD Arabic is a hard benchmark; published Arabic QA readers
-of this size land in the ~60-70 F1 range on gold context. We report the real
-numbers; we do not tune on the eval set. The reader abstains instead of
+Honest context: the reader scores come from a 60-question sample (about +/-12 points of noise),
+and retrieval runs over only 240 passages, which is an easy setting. We report the real numbers
+and did not tune on the eval set. The reader abstains instead of
 guessing when evidence is weak (see NO_ANSWER behavior).
 
 Reproduce:

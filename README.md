@@ -15,7 +15,7 @@ Wikipedia passages. Parquet in `data/` (source: huggingface.co/datasets/google/x
 
 ## Real results (full 1,190-question evaluation, CPU)
 - retrieval hit@1: 87.5%  |  hit@5: 97.3%  |  MRR@5: 0.9175 (240-passage corpus)
-- answer extraction (25-question sample): contains-gold-span 60.0%, exact-match 0.0%
+- reader (AraELECTRA, 60-question sample only, so about +/-12 points of noise): end-to-end exact match 33.3%, token-F1 46.9%; on the gold passage EM 41.7%, F1 61.7%
 - full output: results/eval.json, results/sample_answers.json
 
 ## Run locally (no Docker)
@@ -37,12 +37,10 @@ PostgreSQL (`DATABASE_URL`).
     GET  /health
 
 ## Honest limits
-- Answers are extractive (best-matching sentence from retrieved passages), not generative:
-  exact-match is 0% because the model returns sentences, not short spans. Retrieval finds
-  the right passage in the top 5 for 97.3% of questions, but the single best sentence is
-  not always the answer span. Swapping in a generative model (e.g. a hosted LLM) is a
-  documented next step.
-- Corpus is 240 Wikipedia passages (benchmark-sized), not the full Arabic Wikipedia.
+- Reader scores (EM 33.3%, F1 46.9%) come from a 60-question sample, not all 1,190 questions,
+  so they are rough. The reader is an extractive span model; swapping in a generative model
+  (e.g. a hosted LLM) is a documented next step.
+- Corpus is 240 Wikipedia passages (all of XQuAD-Arabic), not the full Arabic Wikipedia. Retrieval over a corpus this small is an easy setting, so hit@5 97.3% will be lower on a real, larger corpus.
 
 ## Stack
 Python, sentence-transformers (multilingual-e5-small), FAISS, FastAPI, Arabic RTL web UI,
