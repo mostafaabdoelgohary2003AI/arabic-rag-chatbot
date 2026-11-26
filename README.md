@@ -9,6 +9,11 @@ UI and a Postgres chat log. Dockerized and deploy-ready.
 Built with AI pair-programming (Claude). All numbers below are real outputs of the
 commands shown, not targets.
 
+## Screenshot
+![arabic-rag-chatbot UI](results/ui.png)
+
+Real capture of the app running locally: an Arabic question answered with cited passages.
+
 ## Dataset
 XQuAD Arabic split (Google): 1,190 real Arabic reading-comprehension questions over 240
 Wikipedia passages. Parquet in `data/` (source: huggingface.co/datasets/google/xquad).
