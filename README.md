@@ -58,5 +58,3 @@ weak or the no-answer head wins. Full details: RUN-RESULTS.md.
 ## Files not in this repo
 `results/retrieval_cache.json` (26 MB) is rebuilt on first run.
 
-## CI
-The GitHub Actions workflow is stored at `ci/github-actions-ci.yml`. Copy it to `.github/workflows/ci.yml` to enable it.
