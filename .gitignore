@@ -2,3 +2,7 @@ __pycache__/
 *.pyc
 *.db
 .env
+data/
+*.joblib
+*.pt
+*.pth
