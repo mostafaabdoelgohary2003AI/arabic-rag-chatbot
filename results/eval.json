@@ -1,0 +1,21 @@
+{
+  "corpus_passages": 240,
+  "questions": 1190,
+  "retrieval": {
+    "hit_rate@1": 0.8748,
+    "hit_rate@5": 0.9731,
+    "mrr@5": 0.9175
+  },
+  "reader_eval": {
+    "n": 60,
+    "exact_match": 0.3333,
+    "token_f1": 0.4691,
+    "abstained": 3,
+    "em_when_answered": 0.3509
+  },
+  "reader_on_gold_context": {
+    "n": 60,
+    "exact_match": 0.4167,
+    "token_f1": 0.617
+  }
+}
